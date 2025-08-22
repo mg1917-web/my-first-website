@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Figma 사이트 넘겨보기</title>
+    <style>
+        /* 기본적인 스타일링 */
+        body {
+            font-family: sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+        }
+        /* 피그마 사이트를 보여줄 영역 */
+        #figma-container {
+            width: 90%;
+            height: 80%;
+            border: 1px solid #ccc;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        /* 버튼 스타일 */
+        .button-container {
+            display: flex;
+            gap: 15px; /* 버튼 사이 간격 */
+        }
+        button {
+            padding: 12px 25px;
+            font-size: 16px;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            background-color: #007bff;
+            color: white;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        button:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Figma 프로토타입 갤러리 🎨</h1>
+
+    <div id="figma-container">
+        <iframe id="figma-frame" src="" title="Figma Site"></iframe>
+    </div>
+
+    <div class="button-container">
+        <button id="prevBtn">이전</button>
+        <button id="nextBtn">다음</button>
+    </div>
+
+    <script>
+        // 1. 피그마 사이트 주소들을 배열에 저장합니다.
+        const figmaSites = [
+            "https://geek-pink-43737178.figma.site/",
+            "https://rigor-root-15116936.figma.site/",
+            "https://putt-wager-00811888.figma.site/",
+            "https://glove-birch-40878515.figma.site/",
+            "https://sun-slide-18374355.figma.site/"
+        ];
+
+        // 2. 필요한 HTML 요소들을 가져옵니다.
+        const figmaFrame = document.getElementById('figma-frame');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+
+        // 3. 현재 보고 있는 페이지 번호를 추적할 변수를 만듭니다. (0부터 시작)
+        let currentIndex = 0;
+
+        // 4. 페이지를 변경하는 함수를 만듭니다.
+        function showSite(index) {
+            // iframe의 주소를 변경하여 해당 피그마 사이트를 보여줍니다.
+            figmaFrame.src = figmaSites[index];
+
+            // 버튼 활성화/비활성화 상태 업데이트
+            // 처음 페이지일 때 '이전' 버튼 비활성화
+            prevBtn.disabled = index === 0;
+            // 마지막 페이지일 때 '다음' 버튼 비활성화
+            nextBtn.disabled = index === figmaSites.length - 1;
+        }
+
+        // 5. '이전', '다음' 버튼 클릭 이벤트를 처리합니다.
+        prevBtn.addEventListener('click', () => {
+            if (currentIndex > 0) {
+                currentIndex--;
+                showSite(currentIndex);
+            }
+        });
+
+        nextBtn.addEventListener('click', () => {
+            if (currentIndex < figmaSites.length - 1) {
+                currentIndex++;
+                showSite(currentIndex);
+            }
+        });
+
+        // 6. 페이지가 처음 로드될 때 첫 번째 사이트를 보여줍니다.
+        showSite(currentIndex);
+    </script>
+
+</body>
+</html>
